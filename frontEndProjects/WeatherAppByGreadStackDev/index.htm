@@ -1,0 +1,81 @@
+ <!--   src = Used to embed or load an external resource into the current page.
+        href = Used to specify the destination of a link or the location of a resource reference. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css"> 
+
+</head>
+<body>
+    <div class="card">
+        <div class="search">
+            <form action="">
+
+                <input type="text" placeholder="enter city name" spellcheck="false">
+                <button><img src="./images/search.png" alt="search icon"></button>
+            </form>
+        </div>
+       <div class="weather">
+            <img class="weather-Icon" src="./images/rain.png" alt="">
+            <h1 class="temp">22 °c</h1>
+            <h2 class="city">New York</h2>
+            <div class="details">
+                <div class="col1">
+                    <img src="images/humidity.png" alt="">
+                    <div>
+                        <p class="humidity">50%</p>
+                        <p>humidity</p>
+                    </div>
+                </div>
+                <div class="col1">
+                    <img src="images/wind.png" alt="">
+                    <div>
+                        <p class="windspeed">15 km/hr</p>
+                        <p>wind Speed</p>
+                    </div>
+                </div>
+                
+            </div>
+       </div>
+        
+        
+    </div>
+
+    <script>
+//https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/Hyderabad?key=JQFMSC4CRECK7VQDQYR2HUGUX&unitGroup=metric&contentType=json
+
+
+const form = document.querySelector('form');
+const input = document.querySelector('input');
+
+form.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const city = input.value;
+    checkWeather(city);
+})
+
+
+async function checkWeather(city) {
+    const apiurl = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${city}?key=JQFMSC4CRECK7VQDQYR2HUGUX&unitGroup=metric&contentType=json`;
+    const response = await fetch(apiurl);
+
+    const data = await response.json();
+    //console.log(data);
+
+    document.querySelector('.city').textContent = data.address;
+    document.querySelector('.temp').textContent = data.days[0].temp;
+    document.querySelector('.humidity').textContent = data.days[0].humidity;
+    document.querySelector('.windspeed').textContent = data.days[0].windspeed;
+}
+
+
+    </script>
+</body>
+</html>
+
+
+https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/Hyderabad?key=JQFMSC4CRECK7VQDQYR2HUGUX9&unitGroup=metric&contentType=json`;
