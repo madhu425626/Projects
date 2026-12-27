@@ -1,0 +1,31 @@
+what are the 11 methods of object class
+Throw a custom exception
+Optional<RegisterNewBankAccount>
+
+learnings
+=========
+switch case and switch expressing(must yield in case of multiple stmts)
+==================================
+- yield → supplies a value to the switch expression.
+- return → returns a value from the method.
+
+Difference between traditional and new switch case
+- (tradional) accidental fall through
+- (new)       no accidental fall through
+
+- (tradional) expression must user yield
+- (new)	      expression block level must yield (multiple stmts)
+
+- for switch expression default mandatory(if many possibilites)
+
+-(traditional) 
+-(new)
+
+-statemene performs action
+-expression returns a value
+
+Switch expressions were introduced in Java 12 as a preview feature and standardized in Java 14.
+
+helper method
+--------------
+
